@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>StudyFlow</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <img src="./assets/favicon.png" alt="StudyFlow">
+            </div>
+            <div>
+                <h2>StudyFlow</h2>
+                <span>مركز إدارة مذاكرتك</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <p class="nav-label">القائمة الرئيسية</p>
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span>
+                <span>لوحة التحكم</span>
+            </button>
+
+            <button class="nav-item" data-page="subjects">
+                <span>▤</span>
+                <span>المواد والدروس</span>
+            </button>
+
+            <button class="nav-item" data-page="schedule">
+                <span>▦</span>
+                <span>جدول المذاكرة</span>
+            </button>
+
+            <button class="nav-item" data-page="calendar">
+                <span>▣</span>
+                <span>التقويم</span>
+            </button>
+
+            <button class="nav-item" data-page="progress">
+                <span>◷</span>
+                <span>التقدم الدراسي</span>
+            </button>
+
+            <button class="nav-item" data-page="timer">
+                <span>◴</span>
+                <span>مؤقت التركيز</span>
+            </button>
+
+            <p class="nav-label">أخرى</p>
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span>
+                <span>الإعدادات</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="فتح القائمة">
+                ☰
+            </button>
+
+            <div class="page-heading">
+                <h1 id="pageTitle">لوحة التحكم</h1>
+                <p id="currentDate"></p>
+            </div>
+
+            <button class="theme-button" id="themeButton" aria-label="تغيير المظهر">
+                ☀
+            </button>
+        </header>
+
+
+        <div class="quran-banner" id="quranBanner">
+
+            <div class="quran-banner-content">
+                <span class="quran-label">آية اليوم</span>
+
+                <p class="quran-verse" id="quranVerse">
+                    ﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾
+                </p>
+
+                <span class="quran-reference" id="quranReference">
+            سورة طه - الآية 114
+        </span>
+            </div>
+
+            <button
+                    class="quran-hide-button"
+                    id="hideQuranBanner"
+                    aria-label="إخفاء آية اليوم"
+                    title="إخفاء"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <section class="page active" id="dashboard">
+            <div class="dashboard-welcome">
+                <h2>أهلاً بيك في StudyFlow 👋</h2>
+                <p>تابع تقدمك الدراسي ونظّم رحلتك نحو أهدافك.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="panel stat-card">
+                    <span>المواد الدراسية</span>
+                    <strong id="totalSubjects">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>إجمالي الدروس</span>
+                    <strong id="totalLessons">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>الدروس المكتملة</span>
+                    <strong id="completedLessons">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>نسبة الإنجاز</span>
+                    <strong id="overallProgress">0%</strong>
+                </div>
+            </div>
+
+            <div class="panel dashboard-subjects">
+                <div class="section-header">
+                    <h3>تقدم المواد الدراسية</h3>
+                    <span>نظرة عامة</span>
+                </div>
+
+                <div id="dashboardSubjects"></div>
+            </div>
+        </section>
+
+
+        <section class="page" id="subjects">
+
+            <div class="subjects-header">
+                <div>
+                    <h2>موادي الدراسية</h2>
+                    <p>أضف موادك وتابع تقدمك في كل مادة.</p>
+                </div>
+
+                <button class="primary-button" id="addSubjectButton">
+                    + إضافة مادة
+                </button>
+            </div>
+
+
+            <div class="subjects-grid" id="subjectsGrid">
+
+                <div class="empty-state panel" id="subjectsEmpty">
+                    <div class="empty-icon">▤</div>
+                    <h3>لسه مفيش مواد دراسية</h3>
+                    <p>ابدأ بإضافة أول مادة لتنظيم دروسك.</p>
+                </div>
+
+            </div>
+
+            <div class="modal-overlay" id="subjectModal">
+                <div class="modal">
+
+                    <div class="modal-header">
+                        <h2 id="subjectModalTitle">إضافة مادة جديدة</h2>
+                        <button class="close-modal" id="closeSubjectModal">×</button>
+                    </div>
+
+                    <form id="subjectForm">
+
+                        <div class="form-group">
+                            <label for="subjectName">اسم المادة</label>
+                            <input
+                                    type="text"
+                                    id="subjectName"
+                                    placeholder="مثلاً: اللغة العربية"
+                                    required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectColor">لون المادة</label>
+                            <input
+                                    type="color"
+                                    id="subjectColor"
+                                    value="#818cf8"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectExamDate">تاريخ الامتحان</label>
+                            <input type="date" id="subjectExamDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectNotes">ملاحظات</label>
+                            <textarea
+                                    id="subjectNotes"
+                                    placeholder="ملاحظات خاصة بالمادة..."
+                            ></textarea>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="secondary-button" id="cancelSubject">
+                                إلغاء
+                            </button>
+
+                            <button type="submit" class="primary-button">
+                                حفظ المادة
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <div class="modal-overlay" id="lessonsModal">
+                <div class="modal lessons-modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <h2 id="lessonsModalTitle">دروس المادة</h2>
+                            <p id="lessonsCount">0 درس</p>
+                        </div>
+
+                        <button class="close-modal" id="closeLessonsModal">×</button>
+                    </div>
+
+                    <div class="lesson-add-section">
+                        <h3>إضافة درس يدويًا</h3>
+
+                        <form id="manualLessonForm">
+                            <div class="lesson-input-row">
+                                <input
+                                        type="text"
+                                        id="manualLessonName"
+                                        placeholder="اكتب اسم الدرس..."
+                                        required
+                                >
+
+                                <button type="submit" class="primary-button">
+                                    إضافة
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="lesson-add-section">
+                        <h3>إنشاء دروس تلقائيًا</h3>
+
+                        <form id="autoLessonForm">
+                            <div class="lesson-input-row">
+                                <input
+                                        type="number"
+                                        id="autoLessonCount"
+                                        min="1"
+                                        max="100"
+                                        placeholder="عدد الدروس"
+                                        required
+                                >
+
+                                <button type="submit" class="primary-button">
+                                    إنشاء
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="lessons-list-section">
+                        <h3>قائمة الدروس</h3>
+
+                        <div id="lessonsList"></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </section>
+
+
+        <section class="page" id="schedule">
+
+            <div class="subjects-header">
+                <div>
+                    <h2>جدول المذاكرة</h2>
+                    <p>خطط لمذاكرتك ونظّم وقتك بسهولة.</p>
+                </div>
+
+                <button class="primary-button" id="addScheduleButton">
+                    + إضافة موعد
+                </button>
+            </div>
+
+            <div class="schedule-summary">
+                <div class="panel stat-card">
+                    <span>إجمالي المواعيد</span>
+                    <strong id="totalScheduleItems">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>مواعيد اليوم</span>
+                    <strong id="todayScheduleItems">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>المواعيد القادمة</span>
+                    <strong id="upcomingScheduleItems">0</strong>
+                </div>
+            </div>
+
+            <div class="panel schedule-panel">
+                <div class="section-header">
+                    <h3>مواعيد المذاكرة</h3>
+                    <span id="scheduleCurrentDate"></span>
+                </div>
+
+                <div id="scheduleList"></div>
+            </div>
+
+            <div class="modal-overlay" id="scheduleModal">
+                <div class="modal">
+
+                    <div class="modal-header">
+                        <h2 id="scheduleModalTitle">إضافة موعد مذاكرة</h2>
+                        <button class="close-modal" id="closeScheduleModal">×</button>
+                    </div>
+
+                    <form id="scheduleForm">
+
+                        <div class="form-group">
+                            <label for="scheduleSubject">المادة</label>
+                            <select id="scheduleSubject" required>
+                                <option value="">اختر المادة</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleLesson">الدرس</label>
+                            <select id="scheduleLesson" required disabled>
+                                <option value="">اختر الدرس</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleDate">التاريخ</label>
+                            <input type="date" id="scheduleDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleTime">الوقت</label>
+                            <input type="time" id="scheduleTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleNotes">ملاحظات</label>
+                            <textarea
+                                    id="scheduleNotes"
+                                    placeholder="ملاحظات إضافية عن موعد المذاكرة..."
+                            ></textarea>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="secondary-button" id="cancelSchedule">
+                                إلغاء
+                            </button>
+
+                            <button type="submit" class="primary-button">
+                                حفظ الموعد
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="page" id="calendar">
+
+            <div class="subjects-header">
+                <div>
+                    <h2>التقويم الدراسي</h2>
+                    <p>تابع مواعيد مذاكرتك على مدار الشهر.</p>
+                </div>
+            </div>
+
+            <div class="panel calendar-panel">
+
+                <div class="calendar-header">
+                    <button class="secondary-button" id="prevMonth">
+                        الشهر السابق
+                    </button>
+
+                    <h3 id="calendarMonthTitle"></h3>
+
+                    <button class="secondary-button" id="nextMonth">
+                        الشهر التالي
+                    </button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>الأحد</span>
+                    <span>الإثنين</span>
+                    <span>الثلاثاء</span>
+                    <span>الأربعاء</span>
+                    <span>الخميس</span>
+                    <span>الجمعة</span>
+                    <span>السبت</span>
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+
+            </div>
+
+            <div class="panel calendar-details">
+                <div class="section-header">
+                    <h3 id="selectedDateTitle">مواعيد اليوم</h3>
+                    <span id="selectedDateCount">0 موعد</span>
+                </div>
+
+                <div id="calendarScheduleList">
+                    <div class="schedule-empty">
+                        اختار يومًا من التقويم لعرض مواعيده.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="page" id="progress">
+
+            <div class="subjects-header">
+                <div>
+                    <h2>التقدم الدراسي</h2>
+                    <p>تابع إنجازك واعرف وصلت لفين في مذاكرتك.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="panel stat-card">
+                    <span>إجمالي الإنجاز</span>
+                    <strong id="progressOverall">0%</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>الدروس المكتملة</span>
+                    <strong id="progressCompleted">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>الدروس المتبقية</span>
+                    <strong id="progressRemaining">0</strong>
+                </div>
+
+                <div class="panel stat-card">
+                    <span>المواد الدراسية</span>
+                    <strong id="progressSubjects">0</strong>
+                </div>
+            </div>
+
+            <div class="panel progress-panel">
+                <div class="section-header">
+                    <h3>إنجاز المواد</h3>
+                    <span>تفاصيل التقدم</span>
+                </div>
+
+                <div id="subjectProgressList"></div>
+            </div>
+
+            <div class="panel progress-panel">
+                <div class="section-header">
+                    <h3>الامتحانات القادمة</h3>
+                    <span>مواعيد امتحانات المواد</span>
+                </div>
+
+                <div id="upcomingExamsList"></div>
+            </div>
+
+        </section>
+
+
+        <section class="page" id="timer">
+
+            <div class="subjects-header">
+                <div>
+                    <h2>مؤقت التركيز</h2>
+                    <p>نظّم وقتك وذاكر بتركيز باستخدام تقنية بومودورو.</p>
+                </div>
+            </div>
+
+            <div class="panel timer-panel">
+
+                <div class="timer-modes">
+                    <button class="timer-mode active" data-mode="focus">
+                        وقت المذاكرة
+                    </button>
+
+                    <button class="timer-mode" data-mode="short">
+                        استراحة قصيرة
+                    </button>
+
+                    <button class="timer-mode" data-mode="long">
+                        استراحة طويلة
+                    </button>
+                </div>
+
+                <div class="timer-display" id="timerDisplay">
+                    25:00
+                </div>
+
+                <p class="timer-status" id="timerStatus">
+                    حان وقت التركيز!
+                </p>
+
+                <div class="timer-controls">
+                    <button class="primary-button" id="startTimer">
+                        ابدأ
+                    </button>
+
+                    <button class="secondary-button" id="resetTimer">
+                        إعادة ضبط
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="page" id="settings">
+
+            <div class="subjects-header">
+                <div>
+                    <h2>إعدادات المظهر</h2>
+                    <p>اختار التصميم اللي يناسب ذوقك وخصص تجربة StudyFlow.</p>
+                </div>
+            </div>
+
+            <div class="panel appearance-panel">
+
+                <div class="section-header">
+                    <h3>الثيمات المتاحة</h3>
+                    <span>5 تصاميم مختلفة</span>
+                </div>
+
+                <p class="appearance-description">
+                    كل ثيم بيغيّر ألوان وخلفيات الموقع والبطاقات والقائمة الجانبية.
+                </p>
+
+                <div class="theme-options-grid" id="themeOptions">
+
+                    <button
+                            type="button"
+                            class="theme-option"
+                            data-theme-option="midnight"
+                            aria-label="اختيار ثيم Midnight"
+                    >
+                        <div class="theme-preview midnight-preview">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-card"></div>
+                                <div class="preview-card"></div>
+                                <div class="preview-accent"></div>
+                            </div>
+                        </div>
+
+                        <div class="theme-option-info">
+                            <strong>Midnight</strong>
+                            <span>الداكن البنفسجي</span>
+                        </div>
+
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button
+                            type="button"
+                            class="theme-option"
+                            data-theme-option="ocean"
+                            aria-label="اختيار ثيم Ocean"
+                    >
+                        <div class="theme-preview ocean-preview">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-card"></div>
+                                <div class="preview-card"></div>
+                                <div class="preview-accent"></div>
+                            </div>
+                        </div>
+
+                        <div class="theme-option-info">
+                            <strong>Ocean</strong>
+                            <span>الأزرق المحيطي</span>
+                        </div>
+
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button
+                            type="button"
+                            class="theme-option"
+                            data-theme-option="forest"
+                            aria-label="اختيار ثيم Forest"
+                    >
+                        <div class="theme-preview forest-preview">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-card"></div>
+                                <div class="preview-card"></div>
+                                <div class="preview-accent"></div>
+                            </div>
+                        </div>
+
+                        <div class="theme-option-info">
+                            <strong>Forest</strong>
+                            <span>الأخضر الهادئ</span>
+                        </div>
+
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button
+                            type="button"
+                            class="theme-option"
+                            data-theme-option="rose"
+                            aria-label="اختيار ثيم Rose"
+                    >
+                        <div class="theme-preview rose-preview">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-card"></div>
+                                <div class="preview-card"></div>
+                                <div class="preview-accent"></div>
+                            </div>
+                        </div>
+
+                        <div class="theme-option-info">
+                            <strong>Rose</strong>
+                            <span>الوردي الأنيق</span>
+                        </div>
+
+                        <span class="theme-check">✓</span>
+                    </button>
+
+                    <button
+                            type="button"
+                            class="theme-option"
+                            data-theme-option="light"
+                            aria-label="اختيار ثيم Light"
+                    >
+                        <div class="theme-preview light-preview">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-card"></div>
+                                <div class="preview-card"></div>
+                                <div class="preview-accent"></div>
+                            </div>
+                        </div>
+
+                        <div class="theme-option-info">
+                            <strong>Light</strong>
+                            <span>الوضع الفاتح</span>
+                        </div>
+
+                        <span class="theme-check">✓</span>
+                    </button>
+
+
+                </div>
+
+            </div>
+
+            <div class="panel font-settings-panel">
+
+                <div class="section-header">
+                    <h3>خط الموقع</h3>
+                    <span>5 خطوط عربية</span>
+                </div>
+
+                <p class="appearance-description">
+                    اختار الخط اللي يريحك، وهيتم تطبيقه على الموقع بالكامل.
+                </p>
+
+                <div class="font-options-grid" id="fontOptions">
+
+                    <button type="button" class="font-option active" data-font-option="cairo" aria-pressed="true">
+                        <span class="font-preview font-cairo">مركز إدارة مذاكرتك</span>
+                        <span class="font-option-info">
+                            <strong>القاهرة</strong>
+                            <span>Cairo</span>
+                        </span>
+                        <span class="font-check">✓</span>
+                    </button>
+
+                    <button type="button" class="font-option" data-font-option="tajawal" aria-pressed="false">
+                        <span class="font-preview font-tajawal">مركز إدارة مذاكرتك</span>
+                        <span class="font-option-info">
+                            <strong>تجوال</strong>
+                            <span>Tajawal</span>
+                        </span>
+                        <span class="font-check">✓</span>
+                    </button>
+
+                    <button type="button" class="font-option" data-font-option="ibm" aria-pressed="false">
+                        <span class="font-preview font-ibm">مركز إدارة مذاكرتك</span>
+                        <span class="font-option-info">
+                            <strong>آي بي إم</strong>
+                            <span>IBM Plex Sans Arabic</span>
+                        </span>
+                        <span class="font-check">✓</span>
+                    </button>
+
+                    <button type="button" class="font-option" data-font-option="noto" aria-pressed="false">
+                        <span class="font-preview font-noto">مركز إدارة مذاكرتك</span>
+                        <span class="font-option-info">
+                            <strong>نوتو</strong>
+                            <span>Noto Sans Arabic</span>
+                        </span>
+                        <span class="font-check">✓</span>
+                    </button>
+                    <button type="button" class="font-option" data-font-option="ruqaa" aria-pressed="false">
+                        <span class="font-preview font-ruqaa">مركز إدارة مذاكرتك</span>
+                        <span class="font-option-info">
+        <strong>الرقعة</strong>
+        <span>Aref Ruqaa</span>
+    </span>
+                        <span class="font-check">✓</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
