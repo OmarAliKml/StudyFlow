@@ -2631,3 +2631,12 @@ body * {
     font-variant-numeric: lining-nums;
     font-feature-settings: "locl" 0;
 }
+
+#settings .panel + .panel {
+    margin-top: 24px;
+}
+
+#settings > .subjects-header {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}

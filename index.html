@@ -552,6 +552,58 @@
 
         <section class="page" id="settings">
 
+            <div class="panel timer-settings-panel">
+
+                <div class="section-header">
+                    <h3>إعدادات مؤقت التركيز</h3>
+                    <span>تخصيص أوقات بومودورو</span>
+                </div>
+
+                <p class="appearance-description">
+                    حدد المدة المناسبة للمذاكرة والاستراحات.
+                </p>
+
+                <div class="form-group">
+                    <label for="focusDuration">وقت المذاكرة (بالدقائق)</label>
+                    <input
+                            type="number"
+                            id="focusDuration"
+                            min="1"
+                            max="180"
+                            value="25"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="shortBreakDuration">الاستراحة القصيرة (بالدقائق)</label>
+                    <input
+                            type="number"
+                            id="shortBreakDuration"
+                            min="1"
+                            max="60"
+                            value="5"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="longBreakDuration">الاستراحة الطويلة (بالدقائق)</label>
+                    <input
+                            type="number"
+                            id="longBreakDuration"
+                            min="1"
+                            max="120"
+                            value="15"
+                    >
+                </div>
+
+                <button type="button" class="primary-button" id="saveTimerSettings">
+                    حفظ إعدادات المؤقّت
+                </button>
+
+                <p id="timerSettingsStatus" aria-live="polite"></p>
+
+            </div>
+
             <div class="subjects-header">
                 <div>
                     <h2>إعدادات المظهر</h2>
@@ -750,6 +802,28 @@
                     </button>
 
                 </div>
+            </div>
+
+            <div class="panel reset-settings-panel">
+                <div class="section-header">
+                    <h3>استعادة الإعدادات</h3>
+                    <span>إرجاع إعدادات StudyFlow إلى وضعها الأصلي</span>
+                </div>
+
+                <p class="appearance-description">
+                    سيتم استعادة المظهر والخط ومدد مؤقّت التركيز الافتراضية،
+                    دون حذف بياناتك الدراسية.
+                </p>
+
+                <button
+                        type="button"
+                        class="secondary-button"
+                        id="resetAllSettings"
+                >
+                    استعادة جميع الإعدادات الافتراضية
+                </button>
+
+                <p id="resetSettingsStatus" aria-live="polite"></p>
             </div>
 
         </section>

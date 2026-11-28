@@ -1219,11 +1219,26 @@ const timerStatus = document.getElementById("timerStatus");
 const startTimerButton = document.getElementById("startTimer");
 const resetTimerButton = document.getElementById("resetTimer");
 const timerModeButtons = document.querySelectorAll(".timer-mode");
+const focusDurationInput = document.getElementById("focusDuration");
+const shortBreakDurationInput = document.getElementById("shortBreakDuration");
+const longBreakDurationInput = document.getElementById("longBreakDuration");
+const saveTimerSettingsButton = document.getElementById("saveTimerSettings");
+const timerSettingsStatus = document.getElementById("timerSettingsStatus");
+const resetAllSettingsButton = document.getElementById("resetAllSettings");
+const resetSettingsStatus = document.getElementById("resetSettingsStatus");
+
+let timerSettings = JSON.parse(
+    localStorage.getItem("studyflow-timer-settings") || "null"
+) || {
+    focus: 25,
+    short: 5,
+    long: 15
+};
 
 const timerDurations = {
-    focus: 25 * 60,
-    short: 5 * 60,
-    long: 15 * 60
+    focus: timerSettings.focus * 60,
+    short: timerSettings.short * 60,
+    long: timerSettings.long * 60
 };
 
 let currentTimerMode = "focus";
@@ -1310,6 +1325,87 @@ timerModeButtons.forEach((button) => {
 
 startTimerButton.addEventListener("click", startTimer);
 resetTimerButton.addEventListener("click", resetTimer);
+function initializeTimerSettings() {
+    focusDurationInput.value = timerSettings.focus;
+    shortBreakDurationInput.value = timerSettings.short;
+    longBreakDurationInput.value = timerSettings.long;
+}
+
+function saveTimerSettings() {
+    const focus = Number(focusDurationInput.value);
+    const short = Number(shortBreakDurationInput.value);
+    const long = Number(longBreakDurationInput.value);
+
+    if (
+        !Number.isInteger(focus) || focus < 1 || focus > 180 ||
+        !Number.isInteger(short) || short < 1 || short > 60 ||
+        !Number.isInteger(long) || long < 1 || long > 120
+    ) {
+        timerSettingsStatus.textContent =
+            "من فضلك أدخل مددًا صحيحة ضمن الحدود المحددة.";
+        return;
+    }
+
+    timerSettings = { focus, short, long };
+
+    localStorage.setItem(
+        "studyflow-timer-settings",
+        JSON.stringify(timerSettings)
+    );
+
+    timerDurations.focus = focus * 60;
+    timerDurations.short = short * 60;
+    timerDurations.long = long * 60;
+
+    pauseTimer();
+    remainingSeconds = timerDurations[currentTimerMode];
+
+    timerStatus.textContent = "تم تحديث إعدادات المؤقّت بنجاح.";
+    timerSettingsStatus.textContent = "تم حفظ الإعدادات بنجاح.";
+
+    updateTimerDisplay();
+}
+
+saveTimerSettingsButton.addEventListener("click", saveTimerSettings);
+function resetAllSettings() {
+    const confirmed = confirm(
+        "هل أنت متأكد من استعادة جميع الإعدادات الافتراضية؟"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    applyTheme("midnight");
+    applyFont("cairo");
+
+    timerSettings = {
+        focus: 25,
+        short: 5,
+        long: 15
+    };
+
+    localStorage.setItem(
+        "studyflow-timer-settings",
+        JSON.stringify(timerSettings)
+    );
+
+    timerDurations.focus = 25 * 60;
+    timerDurations.short = 5 * 60;
+    timerDurations.long = 15 * 60;
+
+    focusDurationInput.value = 25;
+    shortBreakDurationInput.value = 5;
+    longBreakDurationInput.value = 15;
+
+    selectTimerMode("focus");
+
+    timerSettingsStatus.textContent = "";
+    resetSettingsStatus.textContent =
+        "تمت استعادة جميع الإعدادات الافتراضية بنجاح.";
+}
+
+resetAllSettingsButton.addEventListener("click", resetAllSettings);
 
 
 const quranBanner = document.getElementById("quranBanner");
@@ -1322,6 +1418,7 @@ if (quranBanner && hideQuranBanner) {
 }
 
 initializeFonts();
+initializeTimerSettings();
 updateTimerDisplay();
 renderProgress();
 renderCalendar();
